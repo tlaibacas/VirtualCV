@@ -1,5 +1,7 @@
-export const PORT: number = process.env.PORT
-  ? Number(process.env.PORT)
-  : (() => {
-      throw new Error("PORT not set in .env");
-    })();
+const message = "not set in .env";
+
+if (!process.env.PORT) {
+  throw new Error(`PORT ${message}`);
+}
+
+export const PORT = Number(process.env.PORT);
