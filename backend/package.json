@@ -1,10 +1,10 @@
 {
   "type": "module",
   "scripts": {
-    "dev": "clear && pnpm lint && pnpm exec tsx watch src/server.ts",
+    "dev": "clear && pnpm lint && node --env-file=.env --import tsx --watch src/server.ts",
     "lint": "eslint .",
     "build": "tsc",
-    "start": "node dist/server.js"
+    "start": "node --env-file=.env dist/server.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
