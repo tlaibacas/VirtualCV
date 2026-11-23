@@ -8,7 +8,7 @@ const server = createServer((req, res) => {
 
   res.end(
     JSON.stringify({
-      status: "ok",
+      status: "Hello world!",
     }),
   );
 });
