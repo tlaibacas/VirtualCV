@@ -5,6 +5,3 @@ export const methods = {
   patch: "PATCH",
   delete: "DELETE",
 } as const;
-
-const GET = methods.get;
-export { GET };
