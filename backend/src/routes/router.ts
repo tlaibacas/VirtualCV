@@ -2,6 +2,7 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { response } from "./response.js";
 import { routes } from "./index.js";
 import type { HttpMethod, Route } from "./types.js";
+import { methods } from "./handlers.js";
 
 type ValidationResult = {
   status: true;
@@ -72,8 +73,6 @@ export default function router(
   if (!method) {
     return response(res, 400, "Invalid method");
   }
-
-  const methods: HttpMethod[] = ["GET", "POST", "PUT", "DELETE"];
 
   if (!methods.includes(method as HttpMethod)) {
     return response(res, 405, "Method not allowed");
