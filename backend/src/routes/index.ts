@@ -1,4 +1,4 @@
-import { getHome, getServerStatus } from "./handler.js";
+import { getHome, getServerStatus } from "./handlers.js";
 
 const routes = {
   home: {
