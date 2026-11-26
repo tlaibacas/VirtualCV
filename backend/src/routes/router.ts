@@ -1,5 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { response } from "../config/handlers/response.js";
+import { response } from "./response.js";
 import { routes } from "./index.js";
 import type { HttpMethod, Route } from "./types.js";
 
