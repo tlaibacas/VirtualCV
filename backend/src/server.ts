@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
 import { PORT } from "./config/env.js";
-import router from "./routes/handler.js";
+import router from "./routes/router.js";
 
 const server = createServer(router);
 
