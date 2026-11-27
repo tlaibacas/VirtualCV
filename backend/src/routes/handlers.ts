@@ -10,6 +10,4 @@ function getServerStatus(req: IncomingMessage, res: ServerResponse) {
   response(res, 200, "Server is running there");
 }
 
-const methods: HttpMethod[] = ["GET", "POST", "PUT", "DELETE"];
-
-export { getHome, getServerStatus, methods };
+export { getHome, getServerStatus };
