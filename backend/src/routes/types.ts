@@ -1,6 +1,7 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
+import type { methods } from "./cors.js";
 
-type HttpMethod = "GET" | "POST" | "PUT" | "DELETE";
+type HttpMethod = (typeof methods)[number];
 
 type RouteHandler = (
   req: IncomingMessage,
