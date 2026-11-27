@@ -2,16 +2,26 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { response } from "./response.js";
 import { routes } from "./index.js";
 import type { HttpMethod, Route, ValidationResult } from "./types.js";
+import { corsHeaders } from "./cors.js";
+import { HOST } from "../config/env.js";
 
 export default function router(
   req: IncomingMessage,
   res: ServerResponse,
 ): void {
+  Object.entries(corsHeaders).forEach(([key, value]) => {
+    res.setHeader(key, value);
+  });
+
+  if (req.method === "OPTIONS") {
+    return response(res, 204);
+  }
+
   if (!req.url) {
     return response(res, 400, "Invalid URL");
   }
 
-  const pathname = new URL(req.url, "http://localhost").pathname;
+  const pathname = new URL(req.url, HOST).pathname;
   const method = req.method;
 
   if (!method) {
