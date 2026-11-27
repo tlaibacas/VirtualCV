@@ -20,4 +20,4 @@ type ValidationResult = {
   route: Route;
   param?: string;
 };
-export type { HttpMethod, RouteHandler, Route, ValidationResult };
+export type { HttpMethod, Route, ValidationResult };
