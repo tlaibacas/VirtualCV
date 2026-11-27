@@ -1,6 +1,7 @@
 import { getHome, getServerStatus } from "./handlers.js";
+import type { Route } from "./types.js";
 
-const routes = {
+const routes: Record<string, Route> = {
   home: {
     path: "/",
     GET: getHome,
