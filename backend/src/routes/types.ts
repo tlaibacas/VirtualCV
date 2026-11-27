@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 
-export type HttpMethod = "GET" | "POST" | "PUT" | "DELETE";
+type HttpMethod = "GET" | "POST" | "PUT" | "DELETE";
 
 type RouteHandler = (
   req: IncomingMessage,
@@ -8,10 +8,16 @@ type RouteHandler = (
   param?: string,
 ) => void;
 
-export type Route = {
+type Route = {
   path: string;
   GET?: RouteHandler;
   POST?: RouteHandler;
   PUT?: RouteHandler;
   DELETE?: RouteHandler;
 };
+
+type ValidationResult = {
+  route: Route;
+  param?: string;
+};
+export type { HttpMethod, RouteHandler, Route, ValidationResult };
