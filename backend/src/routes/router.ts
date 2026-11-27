@@ -1,26 +1,43 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { response } from "./response.js";
 import { routes } from "./index.js";
-import type { HttpMethod, Route } from "./types.js";
-import { methods } from "./handlers.js";
+import type { HttpMethod, Route, ValidationResult } from "./types.js";
 
-type ValidationResult = {
-  status: true;
-  route: Route;
-  param?: string;
-};
+export default function router(
+  req: IncomingMessage,
+  res: ServerResponse,
+): void {
+  if (!req.url) {
+    return response(res, 400, "Invalid URL");
+  }
+
+  const pathname = new URL(req.url, "http://localhost").pathname;
+  const method = req.method;
+
+  if (!method) {
+    return response(res, 400, "Invalid method");
+  }
+
+  const validated = validateRoute(pathname, method as HttpMethod, res);
+
+  if (!validated) return;
+
+  handler(validated.route, method as HttpMethod, req, res, validated.param);
+}
 
 function validateRoute(
   pathname: string,
   method: HttpMethod,
   res: ServerResponse,
 ): ValidationResult | undefined {
-  const pathPart = pathname.split("/");
-  const path = pathPart[1];
-  const param = pathPart[2];
+  const pathParts = pathname.split("/");
+  const path = pathParts[1];
+  const param = pathParts[2];
 
   const route = Object.values(routes).find((route) => {
-    if (!param) return route.path === pathname;
+    if (param === undefined) return route.path === pathname;
+
+    if (pathParts.length !== 3 || !param) return false;
 
     const routeParts = route.path.split("/");
 
@@ -36,13 +53,12 @@ function validateRoute(
     return;
   }
 
-  if (!(method in route)) {
+  if (typeof route[method] !== "function") {
     response(res, 405, "Method not allowed");
     return;
   }
 
   return {
-    status: true,
     route,
     ...(param ? { param } : {}),
   };
@@ -60,27 +76,4 @@ function handler(
   if (handle) {
     handle(req, res, param);
   }
-}
-
-export default function router(
-  req: IncomingMessage,
-  res: ServerResponse,
-): void {
-  const pathname = new URL(req.url!, `http://${req.headers.host}`).pathname;
-
-  const method = req.method;
-
-  if (!method) {
-    return response(res, 400, "Invalid method");
-  }
-
-  if (!methods.includes(method as HttpMethod)) {
-    return response(res, 405, "Method not allowed");
-  }
-
-  const validated = validateRoute(pathname, method as HttpMethod, res);
-
-  if (!validated) return;
-
-  handler(validated.route, method as HttpMethod, req, res, validated.param);
 }
