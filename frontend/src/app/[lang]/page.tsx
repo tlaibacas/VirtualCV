@@ -12,7 +12,9 @@ import {
   corruptedCookieError,
   defaultLangError,
   langNotFoundError,
-} from "@/libs/errors/errorHandling";
+  serverUnavailableError,
+} from "@/components/BlueScreen/errors/errorHandling";
+import { getServerStatus } from "@/libs/api/api";
 
 export default async function Page({ params }: PageProps) {
   const { lang } = await params;
@@ -32,6 +34,9 @@ export default async function Page({ params }: PageProps) {
     return <Bluescreen lang={defaultLangError} error={langNotFoundError} />;
   }
 
+  if (!(await getServerStatus())) {
+    return <Bluescreen lang={lang} error={serverUnavailableError} />;
+  }
   return (
     <>
       {!warn && isSupportedLanguage(langVal) && langVal !== lang && (
