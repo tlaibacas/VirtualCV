@@ -7,7 +7,7 @@ import { getTranslations } from "@/libs/i18n/translations/translationsHandler";
 import {
   corruptedCookieError,
   langNotFoundError,
-} from "@/libs/errors/errorHandling";
+} from "@/components/BlueScreen/errors/errorHandling";
 import type { Props } from "./types";
 import ClearCookies from "../ClearCookies/ClearCookies";
 import LangBar from "../Header/LangBar/LangBar";
@@ -20,17 +20,18 @@ export default function Bluescreen({ lang, error }: Props) {
   return (
     <main className={styles.screen}>
       <section className={styles.content}>
-        <div className={`${styles.technicalAditional} ${styles.center}`}>
-          <p>{t.changeLanguageNow}</p>
-
-          {(error === corruptedCookieError || error === langNotFoundError) && (
-            <LangBar
-              change={true}
-              langProp={selectedLang}
-              onLanguageChange={setSelectedLang}
-            />
-          )}
-        </div>
+        {(error === corruptedCookieError || error === langNotFoundError) && (
+          <div className={`${styles.technicalAditional} ${styles.center}`}>
+            <p>{t.changeLanguageNow}</p>
+            <div>
+              <LangBar
+                change
+                langProp={selectedLang}
+                onLanguageChange={setSelectedLang}
+              />
+            </div>
+          </div>
+        )}
 
         <header className={styles.header}>
           <div className={styles.icon}>:(</div>
