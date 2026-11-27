@@ -6,6 +6,7 @@ function getHome(req: IncomingMessage, res: ServerResponse) {
 }
 
 function getServerStatus(req: IncomingMessage, res: ServerResponse) {
+  console.log("ping");
   response(res, 200, "Server is running there");
 }
 
