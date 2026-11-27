@@ -1,5 +1,8 @@
 import { codes, LanguageCode } from "../locales/countries";
-import { ErrorCode, errorData } from "../../errors/errorHandling";
+import {
+  ErrorCode,
+  errorData,
+} from "../../../components/BlueScreen/errors/errorHandling";
 import { translationData } from "./translations";
 import { TranslationTree } from "./types";
 
