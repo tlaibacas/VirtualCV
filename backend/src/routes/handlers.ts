@@ -1,6 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { response } from "./response.js";
-import type { HttpMethod } from "./types.js";
 
 function getHome(req: IncomingMessage, res: ServerResponse) {
   response(res, 200, "Server is running here");
