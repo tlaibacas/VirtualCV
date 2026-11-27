@@ -9,7 +9,7 @@ const routes: Record<string, Route> = {
   },
 
   serverStatus: {
-    path: "/svstats",
+    path: "/server-status",
     GET: getServerStatus,
   },
 };
