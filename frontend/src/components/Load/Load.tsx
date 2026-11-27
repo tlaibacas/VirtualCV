@@ -24,7 +24,7 @@ export default function Load({ lang }: LoadingProps) {
 
         <div className={styles.loading}>
           <span>{t.loading.loadingText}</span>
-          <br></br>
+
           <Loading />
         </div>
       </div>
