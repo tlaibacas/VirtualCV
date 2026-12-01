@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { clearCookies } from "@/libs/cookies/cookies";
+import { clearCookies } from "@/libs/cookies/cookieConfig";
 import type { Props } from "./types";
 
 export default function ClearCookies({ label }: Props) {

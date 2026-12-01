@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { isSupportedLanguage } from "@/libs/cookies/cookieHandler";
+import { isSupportedLanguage } from "@/libs/cookies/cookieUtils";
 
 export function useRouteLang() {
   const pathname = usePathname();

@@ -1,6 +1,6 @@
-import { LanguageCode } from "@/libs/i18n/locales/countries";
+import { LanguageCode } from "@/libs/i18n/locales/languages";
 import { ReactNode } from "react";
-import { ErrorCode } from "./errorHandling";
+import { ErrorCode } from "./errors";
 
 export type ErrorHandlerProps = {
   error?: {

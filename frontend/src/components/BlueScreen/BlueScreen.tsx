@@ -3,11 +3,11 @@
 import { useState } from "react";
 
 import styles from "./BlueScreen.module.css";
-import { getTranslations } from "@/libs/i18n/translations/translationsHandler";
+import { getTranslations } from "@/libs/i18n/translations/getTranslations";
 import {
   corruptedCookieError,
   langNotFoundError,
-} from "@/components/BlueScreen/errors/errorHandling";
+} from "@/components/BlueScreen/errors/errors";
 import type { Props } from "./types";
 import ClearCookies from "../ClearCookies/ClearCookies";
 import LangBar from "../Header/LangBar/LangBar";

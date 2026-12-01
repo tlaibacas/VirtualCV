@@ -2,12 +2,12 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import Remember from "@/components/Card/Remember/Remember";
+import Remember from "@/components/LanguageCards/Remember/Remember";
 import styles from "./CookieDialog.module.css";
-import { createCookie } from "@/libs/cookies/cookies";
-import { getTranslations } from "@/libs/i18n/translations/translationsHandler";
+import { createCookie } from "@/libs/cookies/cookieConfig";
+import { getTranslations } from "@/libs/i18n/translations/getTranslations";
 import { WarningProps } from "./types";
-import { localeData } from "@/libs/i18n/locales/countries";
+import { localeData } from "@/libs/i18n/locales/languages";
 
 function DifCookie({ val }: WarningProps) {
   const [remember, setRemember] = useState(false);

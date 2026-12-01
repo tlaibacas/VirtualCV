@@ -1,11 +1,11 @@
 "use client";
 import styles from "./LangCards.module.css";
 import Image from "next/image";
-import { locales } from "@/libs/i18n/locales/countries";
-import Remember from "@/components/Card/Remember/Remember";
+import { locales } from "@/libs/i18n/locales/languages";
+import Remember from "@/components/LanguageCards/Remember/Remember";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { createCookie } from "@/libs/cookies/cookies";
+import { createCookie } from "@/libs/cookies/cookieConfig";
 
 export default function LangCards() {
   const [remember, setRemember] = useState(false);

@@ -1,5 +1,5 @@
 import { ThemeType } from "@/components/Header/ThemeButton/types";
-import { codes, LanguageCode } from "../i18n/locales/countries";
+import { codes, LanguageCode } from "../i18n/locales/languages";
 
 function isSupportedLanguage(value: string | undefined): value is LanguageCode {
   return codes.includes(value as LanguageCode);

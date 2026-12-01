@@ -1,4 +1,4 @@
-import { LanguageCode } from "@/libs/i18n/locales/countries";
+import { LanguageCode } from "@/libs/i18n/locales/languages";
 import type { ReactNode } from "react";
 
 type PageProps = {
@@ -7,7 +7,7 @@ type PageProps = {
 
 type LayoutProps = {
   params: Promise<{
-    lang: string;
+    lang: LanguageCode;
   }>;
   children: ReactNode;
 };

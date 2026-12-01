@@ -1,4 +1,4 @@
-import Load from "@/components/Load/Load";
+import Load from "@/components/Loading/Load";
 import type { PageProps } from "./types";
 import Footer from "@/components/Footer/Footer";
 

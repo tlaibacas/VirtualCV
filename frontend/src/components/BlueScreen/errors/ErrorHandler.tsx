@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Bluescreen from "@/components/BlueScreen/BlueScreen";
-import { serverUnavailableError } from "./errorHandling";
-import { getServerStatus } from "@/libs/api/api";
-import type { ErrorHandlerProps } from "./type";
+import { serverUnavailableError } from "./errors";
+import { getServerStatus } from "@/libs/api/serverStatus";
+import type { ErrorHandlerProps } from "./types";
 
 export default function ErrorHandler({ error, children }: ErrorHandlerProps) {
   const [serverError, setServerError] = useState(false);

@@ -1,4 +1,4 @@
-import { LanguageCode } from "@/libs/i18n/locales/countries";
+import { LanguageCode } from "@/libs/i18n/locales/languages";
 import { ThemeType } from "../Header/ThemeButton/types";
 
 export type Props = {

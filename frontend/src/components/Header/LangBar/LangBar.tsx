@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 
-import { locales } from "@/libs/i18n/locales/countries";
-import type { LanguageCode } from "@/libs/i18n/locales/countries";
+import { locales } from "@/libs/i18n/locales/languages";
+import type { LanguageCode } from "@/libs/i18n/locales/languages";
 import styles from "./LangBar.module.css";
 import type { Props } from "./types";
 

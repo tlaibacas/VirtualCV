@@ -6,11 +6,11 @@ import {
   metadata as siteMetadata,
   viewport as siteViewport,
 } from "@/app/metadata";
-import { getTheme, isSupportedLanguage } from "@/libs/cookies/cookieHandler";
+import { getTheme, isSupportedLanguage } from "@/libs/cookies/cookieUtils";
 import ErrorHandler from "@/components/BlueScreen/errors/ErrorHandler";
 import { getAppError } from "@/components/BlueScreen/errors/getAppError";
-import { DifCookie } from "@/components/Dialogs/CookiesDialog/CookieDialog";
-import { LanguageCode } from "@/libs/i18n/locales/countries";
+import { DifCookie } from "@/components/Dialogs/CookieDialog/CookieDialog";
+import { LanguageCode } from "@/libs/i18n/locales/languages";
 import AppShell from "@/components/AppShell/AppShell";
 
 export const metadata: Metadata = siteMetadata;

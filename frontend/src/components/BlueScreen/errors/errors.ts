@@ -1,8 +1,8 @@
 import { langNotFound } from "@/components/BlueScreen/errors/langNotFound";
 import { corruptedCookie } from "@/components/BlueScreen/errors/corruptedCookie";
 
-import { LanguageCode } from "../../../libs/i18n/locales/countries";
-import { errorCommon } from "@/components/BlueScreen/errors/errorCommon";
+import { LanguageCode } from "../../../libs/i18n/locales/languages";
+import { errorCommon } from "@/components/BlueScreen/errors/translations";
 import { serverUnavailable } from "@/components/BlueScreen/errors/unavailableServer";
 
 export const errorData = {

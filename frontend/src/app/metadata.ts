@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { config } from "@/config/site.config";
-import { locales } from "@/libs/i18n/locales/countries";
+import { locales } from "@/libs/i18n/locales/languages";
 
 export const metadata: Metadata = {
   metadataBase: new URL(config.siteUrl),

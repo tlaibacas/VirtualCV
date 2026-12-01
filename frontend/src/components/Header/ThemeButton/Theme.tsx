@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import styles from "./Theme.module.css";
-import { createCookie } from "@/libs/cookies/cookies";
+import { createCookie } from "@/libs/cookies/cookieConfig";
 import { useRouter } from "next/navigation";
 import { ThemeProps, ThemeType } from "./types";
 

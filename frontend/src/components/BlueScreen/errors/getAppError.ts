@@ -3,13 +3,13 @@ import {
   defaultLangError,
   langNotFoundError,
   serverUnavailableError,
-} from "./errorHandling";
+} from "./errors";
 
-import { getServerStatus } from "@/libs/api/api";
-import { isSupportedLanguage } from "@/libs/cookies/cookieHandler";
+import { getServerStatus } from "@/libs/api/serverStatus";
+import { isSupportedLanguage } from "@/libs/cookies/cookieUtils";
 
-import type { ErrorHandlerProps } from "./type";
-import type { LanguageCode } from "@/libs/i18n/locales/countries";
+import type { ErrorHandlerProps } from "./types";
+import type { LanguageCode } from "@/libs/i18n/locales/languages";
 
 export async function getAppError(
   lang: LanguageCode,

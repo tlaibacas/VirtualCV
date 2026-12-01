@@ -1,8 +1,8 @@
-import { getTranslations } from "@/libs/i18n/translations/translationsHandler";
+import { getTranslations } from "@/libs/i18n/translations/getTranslations";
 import Image from "next/image";
 import styles from "./Load.module.css";
-import Loading from "@/components/Main/Loading/Loading";
-import { LoadingProps } from "./types";
+import Loading from "@/components/SplashScreen/Loading";
+import { LoadingProps } from "../SplashScreen/types";
 
 export default function Load({ lang }: LoadingProps) {
   const t = getTranslations(lang);
