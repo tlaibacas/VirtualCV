@@ -3,7 +3,7 @@ import { response } from "./response.js";
 import { routes } from "./index.js";
 import type { HttpMethod, Route, ValidationResult } from "./types.js";
 import { corsHeaders } from "./cors.js";
-import { HOST } from "../config/env.js";
+import { HOST, PREFIX } from "../config/env.js";
 
 export default function router(
   req: IncomingMessage,
@@ -28,7 +28,12 @@ export default function router(
     return response(res, 400, "Invalid method");
   }
 
-  const validated = validateRoute(pathname, method as HttpMethod, res);
+  if (!pathname.startsWith(`${PREFIX}/`) && pathname !== PREFIX) {
+    return response(res, 404, "Invalid route");
+  }
+
+  const routePath = pathname.slice(PREFIX.length) || "/";
+  const validated = validateRoute(routePath, method as HttpMethod, res);
 
   if (!validated) return;
 
