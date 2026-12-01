@@ -6,11 +6,7 @@ import LangBar from "./LangBar/LangBar";
 import styles from "./Header.module.css";
 import { HeaderProps } from "./types";
 
-export default function Header({
-  initialTheme,
-  langProp,
-  pathProp,
-}: HeaderProps) {
+export default function Header({ initialTheme, langProp, hide }: HeaderProps) {
   const [hidden, setHidden] = useState(false);
 
   return (
@@ -18,7 +14,7 @@ export default function Header({
       <div className={styles.hoverZone} />
 
       <header className={`${styles.header} ${hidden ? styles.hidden : ""}`}>
-        {pathProp !== "/" && <LangBar langProp={langProp} />}
+        {!hide && <LangBar langProp={langProp} />}
 
         <Theme initialTheme={initialTheme} />
 

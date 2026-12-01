@@ -4,5 +4,5 @@ import { ThemeType } from "./ThemeButton/types";
 export type HeaderProps = {
   initialTheme?: ThemeType;
   langProp?: LanguageCode;
-  pathProp?: string | undefined;
+  hide?: boolean | undefined;
 };
