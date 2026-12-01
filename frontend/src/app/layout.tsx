@@ -36,15 +36,19 @@ export default async function RootLayout({ children }: LayoutProps) {
   return (
     <html lang={lang} data-theme={theme}>
       <body>
-        <ErrorHandler error={error} hide={isHomePage(pathname)}>
-          <>
-            {showDifCookie && <DifCookie val={{ langVal: lang }} />}
+        {isHomePage(pathname) ? (
+          children
+        ) : (
+          <ErrorHandler error={error}>
+            <>
+              {showDifCookie && <DifCookie val={{ langVal: lang }} />}
 
-            <AppShell lang={lang} theme={theme}>
-              {children}
-            </AppShell>
-          </>
-        </ErrorHandler>
+              <AppShell lang={lang} theme={theme}>
+                {children}
+              </AppShell>
+            </>
+          </ErrorHandler>
+        )}
       </body>
     </html>
   );
