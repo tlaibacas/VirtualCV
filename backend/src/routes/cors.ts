@@ -1,4 +1,4 @@
-import { allowedOrigins } from "../config/env.js";
+import { ALLOWED_ORIGIN } from "../config/env.js";
 
 const methods = ["GET", "POST", "PUT", "DELETE"] as const;
 
@@ -8,8 +8,8 @@ function getCorsHeaders(origin?: string) {
     "Access-Control-Allow-Headers": "Content-Type",
   };
 
-  if (origin && allowedOrigins.includes(origin)) {
-    headers["Access-Control-Allow-Origin"] = origin;
+  if (origin === ALLOWED_ORIGIN) {
+    headers["Access-Control-Allow-Origin"] = ALLOWED_ORIGIN;
   }
 
   return headers;
