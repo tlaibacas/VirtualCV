@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-
 import styles from "./BlueScreen.module.css";
 import { getTranslations } from "@/libs/i18n/translations/getTranslations";
 import {

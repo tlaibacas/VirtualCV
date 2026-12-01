@@ -6,11 +6,15 @@ import { serverUnavailableError } from "./errors";
 import { getServerStatus } from "@/libs/api/serverStatus";
 import type { ErrorHandlerProps } from "./types";
 
-export default function ErrorHandler({ error, children }: ErrorHandlerProps) {
+export default function ErrorHandler({
+  error,
+  children,
+  hide,
+}: ErrorHandlerProps) {
   const [serverError, setServerError] = useState(false);
 
   useEffect(() => {
-    if (error?.error !== serverUnavailableError) return;
+    if (hide || error?.error !== serverUnavailableError) return;
 
     const timeout = setTimeout(async () => {
       const isOnline = await getServerStatus();
@@ -18,10 +22,10 @@ export default function ErrorHandler({ error, children }: ErrorHandlerProps) {
     }, 5000);
 
     return () => clearTimeout(timeout);
-  }, [error]);
+  }, [error, hide]);
 
   const showError =
-    error && (error.error !== serverUnavailableError || serverError);
+    !hide && error && (error.error !== serverUnavailableError || serverError);
 
   if (showError) {
     return <Bluescreen error={error.error} lang={error.lang} />;

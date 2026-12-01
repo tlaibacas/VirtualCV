@@ -4,8 +4,10 @@ import { ErrorCode } from "./errors";
 
 export type ErrorHandlerProps = {
   error?: {
+    hide?: boolean;
     error: ErrorCode;
     lang: LanguageCode;
   } | null;
   children: ReactNode;
+  hide?: boolean;
 };

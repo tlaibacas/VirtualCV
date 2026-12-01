@@ -12,6 +12,8 @@ import { getAppError } from "@/components/BlueScreen/errors/getAppError";
 import { DifCookie } from "@/components/Dialogs/CookieDialog/CookieDialog";
 import { LanguageCode } from "@/libs/i18n/locales/languages";
 import AppShell from "@/components/AppShell/AppShell";
+import { isHomePage } from "@/libs/navigation/routeUtils";
+import { usePathname } from "next/navigation";
 
 export const metadata: Metadata = siteMetadata;
 export const viewport: Viewport = siteViewport;
@@ -25,7 +27,7 @@ export default async function RootLayout({ children }: LayoutProps) {
   const warn = cookieData.get("warn")?.value;
   const theme = getTheme(cookieData.get("theme")?.value);
   const lang = isSupportedLanguage(langCookie) ? langCookie : "en";
-
+  const pathname = usePathname();
   const error = await getAppError(lang, langCookie);
 
   const showDifCookie =
@@ -34,7 +36,7 @@ export default async function RootLayout({ children }: LayoutProps) {
   return (
     <html lang={lang} data-theme={theme}>
       <body>
-        <ErrorHandler error={error}>
+        <ErrorHandler error={error} hide={isHomePage(pathname)}>
           <>
             {showDifCookie && <DifCookie val={{ langVal: lang }} />}
 

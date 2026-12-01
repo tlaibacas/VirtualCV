@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import Header from "@/components/Header/Header";
 import { useRouteLang } from "@/hooks/useRouteLang";
 import { Props } from "./types";
+import { isHomePage } from "@/libs/navigation/routeUtils";
 
 export default function AppShell({ lang, theme, children }: Props) {
   const pathname = usePathname();
@@ -14,7 +15,7 @@ export default function AppShell({ lang, theme, children }: Props) {
       <Header
         initialTheme={theme}
         langProp={routeLang ?? lang}
-        hide={pathname === "/" ? true : false}
+        hide={isHomePage(pathname)}
       />
       {children}
     </>
