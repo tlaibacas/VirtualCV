@@ -1,11 +1,21 @@
-import { HOST, PORT } from "../config/env.js";
-
 const methods = ["GET", "POST", "PUT", "DELETE"] as const;
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": `${HOST}:${PORT}`,
-  "Access-Control-Allow-Methods": methods.join(", "),
-  "Access-Control-Allow-Headers": "Content-Type",
-};
+const allowedOrigins = [
+  "http://localhost:3000",
+  "https://myopencv.netlify.app",
+];
 
-export { methods, corsHeaders };
+function getCorsHeaders(origin?: string) {
+  const headers: Record<string, string> = {
+    "Access-Control-Allow-Methods": methods.join(", "),
+    "Access-Control-Allow-Headers": "Content-Type",
+  };
+
+  if (origin && allowedOrigins.includes(origin)) {
+    headers["Access-Control-Allow-Origin"] = origin;
+  }
+
+  return headers;
+}
+
+export { methods, getCorsHeaders };
