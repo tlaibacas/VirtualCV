@@ -4,7 +4,8 @@
     "dev": "clear && pnpm lint && node --env-file=.env --import tsx --watch src/server.ts",
     "lint": "eslint .",
     "build": "tsc",
-    "start": "node --env-file=.env dist/server.js"
+    "start_dev": "node --env-file=.env dist/server.js",
+    "start": "node dist/server.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
