@@ -7,7 +7,11 @@ if (!process.env.PORT) {
 if (!process.env.HOST) {
   throw new Error(`HOST ${message}`);
 }
+if (!process.env.PREFIX) {
+  throw new Error(`PREFIX ${message}`);
+}
 const HOST = process.env.HOST;
 const PORT = Number(process.env.PORT);
+const PREFIX = process.env.PREFIX;
 
-export { PORT, HOST };
+export { PORT, HOST, PREFIX };
