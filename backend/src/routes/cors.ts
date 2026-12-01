@@ -1,9 +1,6 @@
-const methods = ["GET", "POST", "PUT", "DELETE"] as const;
+import { allowedOrigins } from "../config/env.js";
 
-const allowedOrigins = [
-  "http://localhost:3000",
-  "https://myopencv.netlify.app",
-];
+const methods = ["GET", "POST", "PUT", "DELETE"] as const;
 
 function getCorsHeaders(origin?: string) {
   const headers: Record<string, string> = {

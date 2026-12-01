@@ -2,14 +2,14 @@ import type { IncomingMessage, ServerResponse } from "node:http";
 import { response } from "./response.js";
 import { routes } from "./index.js";
 import type { HttpMethod, Route, ValidationResult } from "./types.js";
-import { corsHeaders } from "./cors.js";
+import { getCorsHeaders } from "./cors.js";
 import { HOST, PREFIX } from "../config/env.js";
 
 export default function router(
   req: IncomingMessage,
   res: ServerResponse,
 ): void {
-  Object.entries(corsHeaders).forEach(([key, value]) => {
+  Object.entries(getCorsHeaders(req.headers.origin)).forEach(([key, value]) => {
     res.setHeader(key, value);
   });
 
