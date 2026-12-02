@@ -20,14 +20,12 @@ export default async function RootLayout({ children }: LayoutProps) {
   const langCookie = cookieData.get("lang")?.value;
   const warn = cookieData.get("warn")?.value;
   const theme = getTheme(cookieData.get("theme")?.value);
+
   const lang: LanguageCode = isSupportedLanguage(langCookie)
     ? langCookie
     : "en";
 
   const error = await getAppError(lang, langCookie);
-
-  const showDifCookie =
-    !warn && isSupportedLanguage(langCookie) && langCookie !== lang;
 
   return (
     <html lang={lang} data-theme={theme}>
@@ -36,7 +34,7 @@ export default async function RootLayout({ children }: LayoutProps) {
           lang={lang}
           theme={theme}
           error={error}
-          showDifCookie={showDifCookie}
+          showDifCookie={!warn && isSupportedLanguage(langCookie)}
         >
           {children}
         </AppRouter>
