@@ -1,8 +1,10 @@
-import { LanguageCode } from "@/libs/i18n/locales/languages";
-import { ThemeType } from "../Header/ThemeButton/types";
+import type { ReactNode } from "react";
+import type { LanguageCode } from "@/libs/i18n/locales/languages";
+import type { ThemeType } from "@/libs/cookies/types";
 
-export type Props = {
+export interface Props {
   lang: LanguageCode;
   theme: ThemeType | undefined;
-  children: React.ReactNode;
-};
+  children: ReactNode;
+  hide: boolean;
+}
