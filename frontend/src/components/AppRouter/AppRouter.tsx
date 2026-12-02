@@ -1,11 +1,24 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
+
 import { isHomePage } from "@/libs/navigation/routeUtils";
-import ErrorHandler from "@/components/BlueScreen/errors/ErrorHandler";
-import AppShell from "@/components/AppShell/AppShell";
-import { DifCookie } from "@/components/Dialogs/CookieDialog/CookieDialog";
 import { Props } from "./types";
+
+const ErrorHandler = dynamic(
+  () => import("@/components/BlueScreen/errors/ErrorHandler")
+);
+
+const AppShell = dynamic(
+  () => import("@/components/AppShell/AppShell")
+);
+
+const DifCookie = dynamic(() =>
+  import("@/components/Dialogs/CookieDialog/CookieDialog").then(
+    (mod) => mod.DifCookie
+  )
+);
 
 export default function AppRouter({
   children,
@@ -15,17 +28,14 @@ export default function AppRouter({
   showDifCookie,
 }: Props) {
   const pathname = usePathname();
-
-  if (isHomePage(pathname)) {
-    return <>{children}</>;
-  }
+  const hide = isHomePage(pathname);
 
   return (
     <ErrorHandler error={error}>
       <>
         {showDifCookie && <DifCookie val={{ langVal: lang }} />}
 
-        <AppShell lang={lang} theme={theme}>
+        <AppShell lang={lang} theme={theme} hide={hide}>
           {children}
         </AppShell>
       </>
