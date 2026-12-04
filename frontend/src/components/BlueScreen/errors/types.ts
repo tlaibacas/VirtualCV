@@ -1,8 +1,8 @@
 import { LanguageCode } from "@/libs/i18n/locales/languages";
 import { ReactNode } from "react";
 import { ErrorCode } from "./errors";
-
-export type ErrorHandlerProps = {
+type Status = "checking" | "ready" | "error";
+type ErrorHandlerProps = {
   error?: {
     hide?: boolean;
     error: ErrorCode;
@@ -10,4 +10,7 @@ export type ErrorHandlerProps = {
   } | null;
   children: ReactNode;
   hide?: boolean;
+  onStatusChange?: (Status: Status) => void;
 };
+
+export type { ErrorHandlerProps, Status };

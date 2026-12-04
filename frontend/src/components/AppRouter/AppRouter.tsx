@@ -1,10 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 
 import { isHomePage } from "@/libs/navigation/routeUtils";
-import { Props } from "./types";
+import type { Props, Status } from "./types";
 
 const ErrorHandler = dynamic(
   () => import("@/components/BlueScreen/errors/ErrorHandler"),
@@ -20,6 +21,7 @@ const DifCookie = dynamic(() =>
 
 export default function AppRouter({
   children,
+  loading,
   lang,
   theme,
   error,
@@ -27,15 +29,22 @@ export default function AppRouter({
 }: Props) {
   const pathname = usePathname();
   const hide = isHomePage(pathname);
-  return (
-    <ErrorHandler error={error}>
-      <>
-        {showDifCookie && <DifCookie val={{ langVal: lang }} />}
 
-        <AppShell lang={lang} theme={theme} hide={hide}>
-          {children}
-        </AppShell>
-      </>
+  const [status, setStatus] = useState<Status>(error ? "checking" : "ready");
+
+  return (
+    <ErrorHandler error={error} onStatusChange={setStatus}>
+      {status === "checking" ? (
+        loading
+      ) : status === "ready" ? (
+        <>
+          {showDifCookie && <DifCookie val={{ langVal: lang }} />}
+
+          <AppShell lang={lang} theme={theme} hide={hide}>
+            {children}
+          </AppShell>
+        </>
+      ) : null}
     </ErrorHandler>
   );
 }

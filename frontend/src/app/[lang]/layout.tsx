@@ -1,4 +1,3 @@
-import AppRouter from "@/components/AppRouter/AppRouter";
 import { getTheme, isSupportedLanguage } from "@/libs/cookies/cookieUtils";
 import { cookies } from "next/headers";
 import type { AppLayoutProps } from "./types";
