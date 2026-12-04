@@ -1,19 +1,15 @@
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
-
+export const TIMEOUT: number = 15000;
 export async function getServerStatus(): Promise<boolean> {
-  const delay = new Promise((resolve) => setTimeout(resolve, 1500));
-
   try {
     const [res] = await Promise.all([
       fetch(`${API_URL}/server-status`, {
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(TIMEOUT),
       }),
-      delay,
     ]);
 
     return res.ok;
   } catch {
-    await delay;
     return false;
   }
 }

@@ -1,15 +1,16 @@
-import { LanguageCode } from "@/libs/i18n/locales/languages";
+import type { LanguageCode } from "@/libs/i18n/locales/languages";
 import type { ReactNode } from "react";
 
 type PageProps = {
-  params: Promise<{ lang: LanguageCode }>;
-};
-
-type LayoutProps = {
   params: Promise<{
     lang: LanguageCode;
   }>;
-  children: ReactNode;
 };
 
-export type { LayoutProps, PageProps };
+type AppLayoutProps = {
+  params: Promise<{
+    lang: string;
+  }>;
+  children: ReactNode;
+};
+export type { AppLayoutProps, PageProps };

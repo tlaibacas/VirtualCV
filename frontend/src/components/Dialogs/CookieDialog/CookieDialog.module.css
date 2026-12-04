@@ -4,9 +4,6 @@
   inherits: false;
 }
 
-.dialog::backdrop {
-  backdrop-filter: blur(3px);
-}
 .dialog {
   display: flex;
   flex-direction: column;
@@ -20,7 +17,11 @@
   text-align: center;
 }
 
-.invalid::backdrop {
+.dialog::backdrop {
+  backdrop-filter: blur(3px);
+}
+
+.warning::backdrop {
   background: linear-gradient(
     to bottom right,
     var(--primary) var(--primary-position),
@@ -32,6 +33,7 @@
 .dialog:not([open]) {
   display: none;
 }
+
 .dialog button {
   padding: 0.6rem 1.2rem;
   border: none;
@@ -45,6 +47,7 @@
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
+
 @media (hover: hover) and (pointer: fine) {
   .dialog button:hover {
     filter: brightness(1.1);
@@ -60,22 +63,13 @@
     --primary-position: 50%;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .invalid::backdrop {
-    animation-duration: 10s;
+  .warning::backdrop {
+    animation: none;
   }
 
   .dialog button:hover {
     filter: none;
-  }
-
-  @keyframes gradient {
-    from {
-      --primary-position: 100%;
-    }
-
-    to {
-      --primary-position: 70%;
-    }
   }
 }

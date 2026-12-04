@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 import Bluescreen from "@/components/BlueScreen/BlueScreen";
 import { serverUnavailableError } from "./errors";
-import { getServerStatus } from "@/libs/api/serverStatus";
+import { getServerStatus, TIMEOUT } from "@/libs/api/serverStatus";
 import type { ErrorHandlerProps } from "./types";
 
 export default function ErrorHandler({
   error,
-  children,
   hide,
+  children,
 }: ErrorHandlerProps) {
   const [serverError, setServerError] = useState(false);
 
@@ -19,7 +19,7 @@ export default function ErrorHandler({
     const timeout = setTimeout(async () => {
       const isOnline = await getServerStatus();
       setServerError(!isOnline);
-    }, 5000);
+    }, TIMEOUT);
 
     return () => clearTimeout(timeout);
   }, [error, hide]);
@@ -30,6 +30,5 @@ export default function ErrorHandler({
   if (showError) {
     return <Bluescreen error={error.error} lang={error.lang} />;
   }
-
   return children;
 }

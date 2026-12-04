@@ -7,17 +7,15 @@ import { isHomePage } from "@/libs/navigation/routeUtils";
 import { Props } from "./types";
 
 const ErrorHandler = dynamic(
-  () => import("@/components/BlueScreen/errors/ErrorHandler")
+  () => import("@/components/BlueScreen/errors/ErrorHandler"),
 );
 
-const AppShell = dynamic(
-  () => import("@/components/AppShell/AppShell")
-);
+const AppShell = dynamic(() => import("@/components/AppShell/AppShell"));
 
 const DifCookie = dynamic(() =>
   import("@/components/Dialogs/CookieDialog/CookieDialog").then(
-    (mod) => mod.DifCookie
-  )
+    (mod) => mod.DifCookie,
+  ),
 );
 
 export default function AppRouter({
@@ -29,7 +27,6 @@ export default function AppRouter({
 }: Props) {
   const pathname = usePathname();
   const hide = isHomePage(pathname);
-
   return (
     <ErrorHandler error={error}>
       <>

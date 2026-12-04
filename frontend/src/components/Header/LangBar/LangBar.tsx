@@ -16,7 +16,9 @@ export default function LangBar({
   onLanguageChange,
 }: Props) {
   const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState<LanguageCode>(langProp ?? "en");
+  const [selected, setSelected] = useState<LanguageCode>(
+    langProp && langProp in locales ? langProp : "en",
+  );
 
   const navRef = useRef<HTMLElement>(null);
   const router = useRouter();
