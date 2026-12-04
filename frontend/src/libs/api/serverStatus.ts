@@ -11,8 +11,6 @@ export async function getServerStatus(): Promise<boolean> {
       delay,
     ]);
 
-    console.log("Server ping:", res.status, res.ok);
-
     return res.ok;
   } catch {
     await delay;
