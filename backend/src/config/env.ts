@@ -1,14 +1,12 @@
-const message = "not set in .env";
-
 if (!process.env.PORT) {
-  throw new Error(`PORT ${message}`);
+  throw new Error(`PORT not set in .env`);
 }
 
 if (!process.env.HOST) {
-  throw new Error(`HOST ${message}`);
+  throw new Error(`HOST not set in .env`);
 }
 if (!process.env.PREFIX) {
-  throw new Error(`PREFIX ${message}`);
+  throw new Error(`PREFIX not set in .env`);
 }
 
 if (!process.env.ALLOWED_ORIGIN) {
