@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 import Bluescreen from "@/components/BlueScreen/BlueScreen";
 import { serverUnavailableError } from "./errors";
-import { getServerStatus, LOADING_DELAY } from "@/libs/api/serverStatus";
+import { getServerStatus, LOADING } from "@/libs/api/serverStatus";
 
 import type { ErrorHandlerProps, Status } from "./types";
 
@@ -15,23 +15,18 @@ export default function ErrorHandler({
 }: ErrorHandlerProps) {
   const [status, setStatus] = useState<Status>("checking");
   const [delayComplete, setDelayComplete] = useState(false);
-
   const currentStatus: Status = !error ? "ready" : status;
 
   useEffect(() => {
     const delay = setTimeout(() => {
       setDelayComplete(true);
-    }, LOADING_DELAY);
+    }, LOADING);
 
     return () => clearTimeout(delay);
   }, []);
 
   useEffect(() => {
-    if (!error) return;
-
-    if (error.error !== serverUnavailableError) {
-      return;
-    }
+    if (!error || error.error !== serverUnavailableError) return;
 
     let active = true;
 
