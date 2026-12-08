@@ -2,9 +2,6 @@
 
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { usePathname } from "next/navigation";
-
-import { isHomePage } from "@/libs/navigation/routeUtils";
 import type { Props, Status } from "./types";
 
 const ErrorHandler = dynamic(
@@ -23,13 +20,9 @@ export default function AppRouter({
   children,
   loading,
   lang,
-  theme,
   error,
   showDifCookie,
 }: Props) {
-  const pathname = usePathname();
-  const hide = isHomePage(pathname);
-
   const [status, setStatus] = useState<Status>(error ? "checking" : "ready");
 
   return (
@@ -40,9 +33,7 @@ export default function AppRouter({
         <>
           {showDifCookie && <DifCookie val={{ langVal: lang }} />}
 
-          <AppShell lang={lang} theme={theme} hide={hide}>
-            {children}
-          </AppShell>
+          <AppShell>{children}</AppShell>
         </>
       ) : null}
     </ErrorHandler>
