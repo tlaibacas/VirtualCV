@@ -6,7 +6,6 @@ import { getAppError } from "@/components/BlueScreen/errors/getAppError";
 import type { PageProps } from "./types";
 import LoadingScreen from "@/components/Loading/LoadingScreen";
 import Auth from "@/components/Auth/Login/Register/Auth";
-import { LanguageCode } from "@/libs/i18n/locales/languages";
 
 export default async function Page({ params }: PageProps) {
   const { lang } = await params;
