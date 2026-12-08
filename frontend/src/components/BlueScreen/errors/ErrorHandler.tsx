@@ -4,22 +4,19 @@ import { useEffect, useState } from "react";
 
 import Bluescreen from "@/components/BlueScreen/BlueScreen";
 import { serverUnavailableError } from "./errors";
-import {
-  getServerStatus,
-  TIMEOUT,
-  LOADING_DELAY,
-} from "@/libs/api/serverStatus";
+import { getServerStatus, LOADING_DELAY } from "@/libs/api/serverStatus";
 
 import type { ErrorHandlerProps, Status } from "./types";
 
 export default function ErrorHandler({
   error,
-  hide,
   children,
   onStatusChange,
 }: ErrorHandlerProps) {
-  const [status, setStatus] = useState<Status>(error ? "checking" : "ready");
+  const [status, setStatus] = useState<Status>("checking");
   const [delayComplete, setDelayComplete] = useState(false);
+
+  const currentStatus: Status = !error ? "ready" : status;
 
   useEffect(() => {
     const delay = setTimeout(() => {
@@ -30,35 +27,46 @@ export default function ErrorHandler({
   }, []);
 
   useEffect(() => {
-    if (hide || !error) {
-      setStatus("ready");
-      return;
-    }
+    if (!error) return;
 
     if (error.error !== serverUnavailableError) {
-      setStatus("error");
       return;
     }
 
-    const timeout = setTimeout(async () => {
-      const isOnline = await getServerStatus();
-      setStatus(isOnline ? "ready" : "error");
-    }, TIMEOUT);
+    let active = true;
 
-    return () => clearTimeout(timeout);
-  }, [error, hide]);
+    async function checkServer() {
+      try {
+        const isOnline = await getServerStatus();
+
+        if (active) {
+          setStatus(isOnline ? "ready" : "error");
+        }
+      } catch {
+        if (active) {
+          setStatus("error");
+        }
+      }
+    }
+
+    checkServer();
+
+    return () => {
+      active = false;
+    };
+  }, [error]);
 
   useEffect(() => {
-    if (status === "error") {
+    if (currentStatus === "error") {
       onStatusChange?.("error");
-    } else if (status === "ready" && delayComplete) {
+    } else if (currentStatus === "ready" && delayComplete) {
       onStatusChange?.("ready");
     } else {
       onStatusChange?.("checking");
     }
-  }, [status, delayComplete, onStatusChange]);
+  }, [currentStatus, delayComplete, onStatusChange]);
 
-  if (status === "error" && error) {
+  if (currentStatus === "error" && error) {
     return <Bluescreen error={error.error} lang={error.lang} />;
   }
 
