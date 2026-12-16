@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "check": "pnpm lint && pnpm typecheck",
+    "review": "pnpm check && pnpm build"
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
@@ -16,6 +19,7 @@
     "@mui/material": "^9.6.0",
     "@mui/material-nextjs": "^9.6.0",
     "next": "16.5.1",
+    "next-intl": "^4.17.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },
