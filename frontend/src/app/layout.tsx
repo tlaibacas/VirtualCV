@@ -6,7 +6,7 @@ import { CssBaseline, InitColorSchemeScript } from "@mui/material";
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en" className={roboto.variable}>
+    <html lang="en" className={roboto.variable} suppressHydrationWarning>
       <body>
         <InitColorSchemeScript attribute="data" defaultMode="system" />
         <AppRouterCacheProvider options={{ enableCssLayer: true }}>
