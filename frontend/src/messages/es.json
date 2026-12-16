@@ -1,0 +1,9 @@
+{
+  "HomePage": {
+    "title": "Bienvenido a mi portafolio",
+    "subtitle": "Desarrollador Full-Stack",
+    "description": "Desarrollo aplicaciones web modernas, adaptables e intuitivas.",
+    "downloadCV": "Descargar CV",
+    "viewProjects": "Ver Proyectos"
+  }
+}
